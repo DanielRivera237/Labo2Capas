@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: Labo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/Labo
+    username: postgres
+    password: Postgres123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
