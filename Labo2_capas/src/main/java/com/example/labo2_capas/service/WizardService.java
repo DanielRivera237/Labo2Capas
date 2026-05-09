@@ -7,15 +7,15 @@ import java.util.UUID;
 
 public interface WizardService {
 
-    Wizard create(Wizard wizard);
+    Wizard createWizard(Wizard wizard);
 
-    List<Wizard> findAll();
+    List<Wizard> getAllWizards();
 
-    List<Wizard> findDeatheaters();
+    List<Wizard> getDeathEaters();
 
-    Wizard update(UUID id, Wizard wizard);
+    List<Wizard> getWizardsByPatronus(String patronus);
 
-    List<Wizard> findByPatronus(String patronus);
+    Wizard updateWizard(UUID id, Wizard wizard);
 
-    void delete(UUID id);
+    void deleteWizard(UUID id);
 }

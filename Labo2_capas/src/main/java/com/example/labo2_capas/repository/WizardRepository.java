@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface WizardRepository extends JpaRepository<Wizard, UUID> {
-    
+
     List<Wizard> findByIsDeatheaterTrue();
 
     // Finds wizards by patronus without considering uppercase or lowercase letters.

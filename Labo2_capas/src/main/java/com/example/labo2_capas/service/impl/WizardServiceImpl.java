@@ -18,24 +18,28 @@ public class WizardServiceImpl implements WizardService {
     }
 
     @Override
-    public Wizard create(Wizard wizard) {
+    public Wizard createWizard(Wizard wizard) {
         return wizardRepository.save(wizard);
     }
 
     @Override
-    public List<Wizard> findAll() {
+    public List<Wizard> getAllWizards() {
         return wizardRepository.findAll();
     }
 
     @Override
-    public List<Wizard> findDeatheaters() {
+    public List<Wizard> getDeathEaters() {
         return wizardRepository.findByIsDeatheaterTrue();
     }
 
     @Override
-    public Wizard update(UUID id, Wizard wizard) {
-        Wizard existingWizard = wizardRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Wizard not found with id: " + id));
+    public List<Wizard> getWizardsByPatronus(String patronus) {
+        return wizardRepository.findByPatronusIgnoreCase(patronus);
+    }
+
+    @Override
+    public Wizard updateWizard(UUID id, Wizard wizard) {
+        Wizard existingWizard = findWizardOrThrow(id);
 
         existingWizard.setName(wizard.getName());
         existingWizard.setHouse(wizard.getHouse());
@@ -46,15 +50,13 @@ public class WizardServiceImpl implements WizardService {
     }
 
     @Override
-    public List<Wizard> findByPatronus(String patronus) {
-        return wizardRepository.findByPatronusIgnoreCase(patronus);
+    public void deleteWizard(UUID id) {
+        Wizard existingWizard = findWizardOrThrow(id);
+        wizardRepository.delete(existingWizard);
     }
 
-    @Override
-    public void delete(UUID id) {
-        Wizard existingWizard = wizardRepository.findById(id)
+    private Wizard findWizardOrThrow(UUID id) {
+        return wizardRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Wizard not found with id: " + id));
-
-        wizardRepository.delete(existingWizard);
     }
 }

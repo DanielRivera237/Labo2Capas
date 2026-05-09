@@ -20,34 +20,35 @@ public class WizardController {
     }
 
     @PostMapping
-    public ResponseEntity<Wizard> create(@RequestBody Wizard wizard) {
-        Wizard createdWizard = wizardService.create(wizard);
+    public ResponseEntity<Wizard> createWizard(@RequestBody Wizard wizard) {
+        Wizard createdWizard = wizardService.createWizard(wizard);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdWizard);
     }
 
     @GetMapping
-    public ResponseEntity<List<Wizard>> findAll() {
-        return ResponseEntity.ok(wizardService.findAll());
+    public ResponseEntity<List<Wizard>> getAllWizards() {
+        return ResponseEntity.ok(wizardService.getAllWizards());
     }
 
     @GetMapping("/deatheaters")
-    public ResponseEntity<List<Wizard>> findDeatheaters() {
-        return ResponseEntity.ok(wizardService.findDeatheaters());
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Wizard> update(@PathVariable UUID id, @RequestBody Wizard wizard) {
-        return ResponseEntity.ok(wizardService.update(id, wizard));
+    public ResponseEntity<List<Wizard>> getDeathEaters() {
+        return ResponseEntity.ok(wizardService.getDeathEaters());
     }
 
     @GetMapping("/patronus/{patronus}")
-    public ResponseEntity<List<Wizard>> findByPatronus(@PathVariable String patronus) {
-        return ResponseEntity.ok(wizardService.findByPatronus(patronus));
+    public ResponseEntity<List<Wizard>> getWizardsByPatronus(@PathVariable String patronus) {
+        return ResponseEntity.ok(wizardService.getWizardsByPatronus(patronus));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Wizard> updateWizard(@PathVariable UUID id, @RequestBody Wizard wizard) {
+        Wizard updatedWizard = wizardService.updateWizard(id, wizard);
+        return ResponseEntity.ok(updatedWizard);
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> delete(@PathVariable UUID id) {
-        wizardService.delete(id);
+    public ResponseEntity<Void> deleteWizard(@PathVariable UUID id) {
+        wizardService.deleteWizard(id);
         return ResponseEntity.noContent().build();
     }
 }
