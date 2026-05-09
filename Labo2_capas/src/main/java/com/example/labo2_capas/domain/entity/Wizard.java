@@ -1,25 +1,36 @@
 package com.example.labo2_capas.domain.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.util.UUID;
 
 @Entity
 @Table(name = "wizards")
 public class Wizard {
 
+    // Unique identifier generated automatically by Hibernate.
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    // Full name of the wizard.
     @Column(nullable = false, length = 100)
     private String name;
 
+    // Hogwarts house to which the wizard belongs.
     @Column(nullable = false, length = 50)
     private String house;
 
+    // Shape or form of the wizard's patronus.
     @Column(nullable = false, length = 80)
     private String patronus;
 
+    // Indicates whether the wizard is a Death Eater.
     @Column(name = "is_deatheater", nullable = false)
     private Boolean isDeatheater;
 
@@ -70,7 +81,7 @@ public class Wizard {
         return isDeatheater;
     }
 
-    public void setIsDeatheater(Boolean deatheater) {
-        isDeatheater = deatheater;
+    public void setIsDeatheater(Boolean isDeatheater) {
+        this.isDeatheater = isDeatheater;
     }
 }
